@@ -1,5 +1,7 @@
 ﻿# Nailong laughs with DisplayKit
 
+English · [简体中文](README.zh-CN.md)
+
 A single-player SCP: Secret Laboratory 15.0 beta example that draws a 720 × 848 reaction image with native DisplayKit rectangles and plays a 3.9-second laugh through a SpeakerToy. The picture and audio are embedded in one LabAPI plugin.
 
 [Watch the 1080p gameplay clip with sound](media/laugh-demo.mp4) · [Download LaughDemo.dll](https://github.com/114514Pro-dev/displaykit-nailong/releases/latest/download/LaughDemo.dll) · [Read the plugin](LaughDemo.cs)
