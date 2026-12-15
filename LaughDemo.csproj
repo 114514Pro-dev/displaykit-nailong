@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <SCP_SL_MANAGED Condition="'$(SCP_SL_MANAGED)' == ''">$(SCPSL_15_MANAGED)</SCP_SL_MANAGED>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Northwood.SCPSL" HintPath="$(SCP_SL_MANAGED)\Northwood.SCPSL.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(SCP_SL_MANAGED)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(SCP_SL_MANAGED)\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="CommandSystem.Core" HintPath="$(SCP_SL_MANAGED)\CommandSystem.Core.dll" Private="false" />
+    <Reference Include="LabApi" HintPath="$(SCP_SL_MANAGED)\LabApi.dll" Private="false" />
+    <Reference Include="LiteNetLib4Mirror" HintPath="$(SCP_SL_MANAGED)\LiteNetLib4Mirror.dll" Private="false" />
+    <Reference Include="Mirror" HintPath="$(SCP_SL_MANAGED)\Mirror.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(SCP_SL_MANAGED)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(SCP_SL_MANAGED)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIElementsModule" HintPath="$(SCP_SL_MANAGED)\UnityEngine.UIElementsModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(SCP_SL_MANAGED)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <EmbeddedResource Include="tiles.bin;laugh.pcm" />
+  </ItemGroup>
+  <Target Name="CheckServerReferences" BeforeTargets="ResolveReferences" Condition="!Exists('$(SCP_SL_MANAGED)/LabApi.dll')">
+    <Error Text="Set SCP_SL_MANAGED to the 15.0 dedicated server SCPSL_Data/Managed directory." />
+  </Target>
+</Project>
