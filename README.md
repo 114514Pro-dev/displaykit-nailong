@@ -1,31 +1,24 @@
-﻿# Nailong laughs with DisplayKit
+﻿# Nailong Flash with DisplayKit
 
 English · [简体中文](README.zh-CN.md)
 
-A single-player SCP: Secret Laboratory 15.0 beta example that draws a 720 × 848 reaction image with native DisplayKit rectangles and plays a 3.9-second laugh through a SpeakerToy. The picture and audio are embedded in one LabAPI plugin.
+SCP:SL 15.0 beta players with the native `Flashed` effect see Nailong and hear a laugh. Spectators follow their current target. Switching to an unaffected target hides the overlay and stops audio transmission. A short tail may remain in the client buffer.
 
-[Watch the 1080p gameplay clip with sound](media/laugh-demo.mp4) · [Download LaughDemo.dll](https://github.com/114514Pro-dev/displaykit-nailong/releases/latest/download/LaughDemo.dll) · [Read the plugin](LaughDemo.cs)
+## Try it on a test server
 
-<img src="media/laugh-close.png" width="360" alt="The laughing character rendered by DisplayKit in the game client">
+1. Build this branch as described below. Replace the original spawn demo DLL. The v1.0.0 download still runs the spawn demo.
+2. Install `LaughDemo.dll` under `LabAPI/plugins/<port>/` and restart the test server. Reference builds are server 27367720 with LabAPI 2.0.0 and client 27362965 at 1920 × 1080.
+3. After preload, run `effect Flashed 1 4 <player ID>` in Remote Admin for a four-second effect. Use `effect Flashed 0 0 <player ID>` to clear it early. Have a spectator watch that player.
 
-## Try it in an isolated lab
-
-Use a dedicated server running 15.0 public beta build 27367720 with LabAPI 2.0.0 and a client on build 27362965. The layout targets 1920 × 1080. Other beta builds may have different APIs.
-
-1. Copy only `LaughDemo.dll` into the test server's `LabAPI/plugins/<port>/` directory and restart that server.
-2. Join with one human player and spawn as Class-D. No command or client mod is required for the effect.
-3. Wait about nine seconds. The white field fades in, the image appears with the laugh, and gameplay returns after about four seconds. Changing roles or disconnecting cancels the effect.
-4. To remove the demo, stop the test server and remove the DLL.
-
-This sample automatically takes over the viewer's screen. It reserves speaker ID 172, tracks one viewer and samples the first remote peer. Keep it off public servers. A multiplayer adaptation needs explicit triggers, per-viewer state, speaker allocation and a bandwidth budget.
+The overlay preserves native eligibility, duration, blur and game audio. The laugh plays once for up to 3.9 seconds. During preload the normal game effect remains visible. Each human connection retains its own hidden canvases. The server builds layers in round-robin order, so simultaneous joins increase preload time. Set `NAILONG_STATS=1` before starting the server to log server and per-peer send rates every second.
 
 ## How the example works
 
 - [bake.py](bake.py) splits the region with the largest squared colour error along the horizontal or vertical cut that reduces that error most. It stops at 3,400 regions and skips nearly white tiles. The supplied picture produces 3,286 rectangles. Fine edges and gradients show some pixelation.
 - [tiles.bin](tiles.bin) stores 11 bytes per rectangle. Four little-endian signed 16-bit fields encode left and top relative to the image centre, width and height. Three bytes encode RGB.
-- `BuildLayer` creates a white field and ten hidden canvases of up to 330 rectangles each. The server spaces construction by 440 ms and waits for every canvas to report `Constructed`. Only layer opacity changes during the reveal.
+- `BuildLayer` creates a white field and ten hidden canvases of up to 330 rectangles each. The server spaces construction by at least 440 ms per viewer and waits for every canvas to report `Constructed`. Only layer opacity changes during the reveal.
 - The native speaker plays [laugh.pcm](laugh.pcm) as mono 48 kHz audio. Each 20 ms Opus frame contains 960 samples. Encoded packets stay below the client's 512-byte buffer.
-- `ClearMedia` destroys the canvases and speaker and disposes the encoder. `Stop` also restores the previous LiteNetLib statistics setting.
+- Disconnecting disposes the canvases and encoder. Reset destroys the shared speaker and restores the statistics setting.
 
 ## Build from source
 
@@ -48,8 +41,8 @@ python bake.py
 dotnet build LaughDemo.csproj -c Release
 ```
 
-The inputs are [uploaded.png](uploaded.png) and [laugh.wav](laugh.wav). Use an opaque image with a white background and similar dimensions. The audio slice starts at 0.805 seconds and lasts 3.9 seconds. If you change its duration, adjust the playback window in `Tick` as well.
+The inputs are [uploaded.png](uploaded.png) and [laugh.wav](laugh.wav). Use an opaque image with a white background and similar dimensions. The audio slice starts at 0.805 seconds and lasts 3.9 seconds. Playback stops when the audio runs out or the flash ends, whichever comes first.
 
 ## Media credits
 
-The demo uses a user-supplied Nailong image. [MemeBako's laugh collection](https://memebako.com/meme/nailong/laugh) supplied the [audio](https://img.memebako.com/game/nailong/laugh.mp3), [reference video](https://img.memebako.com/game/nailong/laugh.mp4) and [poster](https://img.memebako.com/game/nailong/laugh-poster.jpg). [Originals](originals/) also includes the reference frame and contact sheet. The client recording and close-up show the rendered game UI. Character, audio and game rights remain with their respective owners. No third-party rights are granted here.
+The demo uses a user-supplied Nailong image. [MemeBako's laugh collection](https://memebako.com/meme/nailong/laugh) supplied the [audio](https://img.memebako.com/game/nailong/laugh.mp3), [reference video](https://img.memebako.com/game/nailong/laugh.mp4) and [poster](https://img.memebako.com/game/nailong/laugh-poster.jpg). [Originals](originals/) also includes the reference frame and contact sheet. The original spawn demo recording and close-up show the rendered game UI. Character, audio and game rights remain with their respective owners. No third-party rights are granted here.
