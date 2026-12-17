@@ -2,9 +2,11 @@
 
 English · [简体中文](README.zh-CN.md)
 
+**[Flash and spectator version (v1.1.0)](https://github.com/114514Pro-dev/displaykit-nailong/releases/tag/v1.1.0)** · This page covers the original spawn demo (v1.0.0).
+
 A single-player SCP: Secret Laboratory 15.0 beta example that draws a 720 × 848 reaction image with native DisplayKit rectangles and plays a 3.9-second laugh through a SpeakerToy. The picture and audio are embedded in one LabAPI plugin.
 
-[Watch the 1080p gameplay clip with sound](media/laugh-demo.mp4) · [Download LaughDemo.dll](https://github.com/114514Pro-dev/displaykit-nailong/releases/latest/download/LaughDemo.dll) · [Read the plugin](LaughDemo.cs)
+[Watch the 1080p gameplay clip with sound](media/laugh-demo.mp4) · [Download LaughDemo.dll](https://github.com/114514Pro-dev/displaykit-nailong/releases/download/v1.0.0/LaughDemo.dll) · [Read the plugin](LaughDemo.cs)
 
 <img src="media/laugh-close.png" width="360" alt="The laughing character rendered by DisplayKit in the game client">
 

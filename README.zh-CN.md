@@ -2,9 +2,11 @@
 
 [English](README.md) · 简体中文
 
+**[下载受闪触发、观战同步版（v1.1.0）](https://github.com/114514Pro-dev/displaykit-nailong/releases/tag/v1.1.0)** · 本页介绍的是出生演示版（v1.0.0）。
+
 这个 SCP: Secret Laboratory 15.0 测试版示例用 DisplayKit 的矩形色块绘制一张 720 × 848 的表情图，同时通过原生扬声器 `SpeakerToy` 播放 3.9 秒的笑声。图片和音频都打包在同一个 LabAPI 插件里。
 
-[观看 1080p 实机录像（含声音）](media/laugh-demo.mp4) · [下载 LaughDemo.dll](https://github.com/114514Pro-dev/displaykit-nailong/releases/latest/download/LaughDemo.dll) · [查看插件源码](LaughDemo.cs)
+[观看 1080p 实机录像（含声音）](media/laugh-demo.mp4) · [下载 LaughDemo.dll](https://github.com/114514Pro-dev/displaykit-nailong/releases/download/v1.0.0/LaughDemo.dll) · [查看插件源码](LaughDemo.cs)
 
 <img src="media/laugh-close.png" width="360" alt="游戏客户端中由 DisplayKit 绘制的奶龙捧腹大笑表情">
 
